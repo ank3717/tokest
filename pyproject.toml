@@ -1,0 +1,8 @@
+[project]
+name = 'tokest'
+version = '0.1.0'
+description = 'Estimate token counts per file with pluggable heuristics.'
+authors = [{ name = 'Aoi Nakamura' }]
+requires-python = '>=3.11'
+[project.scripts]
+tokest = 'tokest:main'
