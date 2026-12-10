@@ -40,6 +40,13 @@ class FileWalkTests(unittest.TestCase):
             estimates = tokest.collect(root, 'heuristic-v1')
         self.assertEqual([item.tokens for item in estimates], [2, 4])
 
+    def test_empty_file_has_zero_tokens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'empty.txt').write_text('', encoding='utf-8')
+            estimates = tokest.collect(root, 'heuristic-v1')
+        self.assertEqual(estimates[0].tokens, 0)
+
 
 class ReportTests(unittest.TestCase):
     def test_format_report_has_total(self):
